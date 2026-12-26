@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RepForward — Every Rep Moves You Forward</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#050706">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+  <div id="app-wrapper">
+    <!-- ═══════════════ ONBOARDING SCREEN ═══════════════ -->
+    <div id="screen-onboarding" class="screen active">
+      <div class="onboarding-glow"></div>
+      <div class="onboarding-content">
+        <div class="onboarding-logo">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="22" stroke="#B7FF00" stroke-width="2.5"/>
+            <path d="M16 24L22 30L34 18" stroke="#B7FF00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1 class="onboarding-title">RepForward</h1>
+        <p class="onboarding-tagline">Every rep moves you forward.</p>
+        <div class="onboarding-cards">
+          <div class="onboarding-card">
+            <span class="onboarding-icon">🎯</span>
+            <p>Personalized plans that fit <em>your</em> life</p>
+          </div>
+          <div class="onboarding-card">
+            <span class="onboarding-icon">👥</span>
+            <p>Train with friends, stay accountable</p>
+          </div>
+          <div class="onboarding-card">
+            <span class="onboarding-icon">🔥</span>
+            <p>No guilt. Miss a day? Just come back.</p>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="showSetup()">Get Started</button>
+        <button class="btn-secondary" onclick="skipToHome()">I'll explore first</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SETUP SCREEN ═══════════════ -->
+    <div id="screen-setup" class="screen">
+      <div class="onboarding-glow"></div>
+      <div class="setup-content">
+        <div class="setup-progress">
+          <div class="setup-progress-bar" id="setupProgressBar"></div>
+        </div>
+
+        <!-- Step 1: Name -->
+        <div class="setup-step active" id="setup-step-1">
+          <h2>What should we call you?</h2>
+          <p class="secondary-text">First name is perfect.</p>
+          <input type="text" id="userName" class="input-field" placeholder="Your name" maxlength="20">
+          <button class="btn-primary" onclick="nextSetupStep(2)">Next</button>
+        </div>
+
+        <!-- Step 2: Fitness level -->
+        <div class="setup-step" id="setup-step-2">
+          <h2>Where are you starting?</h2>
+          <p class="secondary-text">No wrong answer here.</p>
+          <div class="option-cards">
+            <div class="option-card" onclick="selectOption(this, 'level', 'brand-new')">
+              <span class="option-emoji">🌱</span>
+              <span class="option-label">Brand new</span>
+              <span class="option-desc">Never really worked out</span>
+            </div>
+            <div class="option-card" onclick="selectOption(this, 'level', 'getting-back')">
+              <span class="option-emoji">🔄</span>
+              <span class="option-label">Getting back</span>
+              <span class="option-desc">Used to, but stopped</span>
+            </div>
+            <div class="option-card" onclick="selectOption(this, 'level', 'some-experience')">
+              <span class="option-emoji">💪</span>
+              <span class="option-label">Some experience</span>
+              <span class="option-desc">I know the basics</span>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="nextSetupStep(3)">Next</button>
+        </div>
+
+        <!-- Step 3: Goal -->
+        <div class="setup-step" id="setup-step-3">
+          <h2>What matters most to you?</h2>
+          <p class="secondary-text">Pick one to start.</p>
+          <div class="option-cards">
+            <div class="option-card" onclick="selectOption(this, 'goal', 'feel-better')">
+              <span class="option-emoji">✨</span>
+              <span class="option-label">Feel better</span>
+              <span class="option-desc">More energy, less stress</span>
+            </div>
+            <div class="option-card" onclick="selectOption(this, 'goal', 'get-stronger')">
+              <span class="option-emoji">🏋️</span>
+              <span class="option-label">Get stronger</span>
+              <span class="option-desc">Build muscle and endurance</span>
+            </div>
+            <div class="option-card" onclick="selectOption(this, 'goal', 'stay-consistent')">
+              <span class="option-emoji">📅</span>
+              <span class="option-label">Stay consistent</span>
+              <span class="option-desc">Build the habit first</span>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="nextSetupStep(4)">Next</button>
+        </div>
+
+        <!-- Step 4: Time -->
+        <div class="setup-step" id="setup-step-4">
+          <h2>How much time do you have?</h2>
+          <p class="secondary-text">We'll build around this.</p>
+          <div class="time-selector">
+            <button class="time-btn" onclick="selectTime(this, 10)">10 min</button>
+            <button class="time-btn selected" onclick="selectTime(this, 20)">20 min</button>
+            <button class="time-btn" onclick="selectTime(this, 30)">30 min</button>
+            <button class="time-btn" onclick="selectTime(this, 45)">45 min</button>
+          </div>
+          <p class="secondary-text" style="margin-top:16px; font-size:13px;">You can always change this later.</p>
+          <button class="btn-primary" onclick="completeSetup()">Build my plan →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ MAIN APP ═══════════════ -->
+    <div id="screen-main" class="screen">
+      <!-- ── HOME TAB ── -->
+      <div id="tab-home" class="tab-content active">
+        <div class="main-glow"></div>
+        <header class="app-header">
+          <div>
+            <p class="greeting secondary-text" id="greetingText">Good morning</p>
+            <h2 class="user-name-display" id="userNameDisplay">friend</h2>
+          </div>
+          <div class="streak-badge" id="streakBadge">
+            <span class="streak-fire">🔥</span>
+            <span class="streak-count" id="streakCount">0</span>
+          </div>
+        </header>
+
+        <!-- Today's Plan Card -->
+        <div class="today-card">
+          <div class="today-header">
+            <span class="today-label">Today's plan</span>
+            <span class="today-time" id="todayTime">20 min</span>
+          </div>
+          <h3 class="today-title" id="todayTitle">Full Body Starter</h3>
+          <p class="today-desc" id="todayDesc">A gentle introduction to get moving. No equipment needed.</p>
+          <div class="exercise-list" id="exerciseList">
+            <!-- Filled by JS -->
+          </div>
+          <button class="btn-primary" id="startWorkoutBtn" onclick="startWorkout()">Start workout</button>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <div class="quick-action-card" onclick="showMealLog()">
+            <span class="qa-icon">📸</span>
+            <span class="qa-label">Log a meal</span>
+          </div>
+          <div class="quick-action-card" onclick="showMoodCheck()">
+            <span class="qa-icon">😊</span>
+            <span class="qa-label">How do you feel?</span>
+          </div>
+        </div>
+
+        <!-- Friend Activity -->
+        <div class="section-header">
+          <h3>Friends activity</h3>
+          <span class="see-all" onclick="switchTab('friends')">See all</span>
+        </div>
+        <div class="friend-feed" id="friendFeed">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Active Challenge -->
+        <div class="challenge-card" id="challengeCard">
+          <div class="challenge-badge">🏆 Active Challenge</div>
+          <h3 class="challenge-title">7-Day Starter Sprint</h3>
+          <p class="challenge-desc">Complete any workout 5 out of 7 days</p>
+          <div class="challenge-progress">
+            <div class="challenge-dots" id="challengeDots">
+              <!-- Filled by JS -->
+            </div>
+            <span class="challenge-status" id="challengeStatus">3/5 days done</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROGRESS TAB ── -->
+      <div id="tab-progress" class="tab-content">
+        <div class="main-glow"></div>
+        <header class="app-header">
+          <h2>Your Progress</h2>
+        </header>
+
+        <!-- Week View -->
+        <div class="week-view">
+          <div class="week-header">
+            <span class="secondary-text">This week</span>
+            <span class="accent-text" id="weekWorkouts">3 workouts</span>
+          </div>
+          <div class="week-grid" id="weekGrid">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-number" id="totalWorkouts">12</span>
+            <span class="stat-label">Total workouts</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="currentStreak">3</span>
+            <span class="stat-label">Day streak</span>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-number" id="totalMinutes">180</span>
+            <span class="stat-label">Minutes active</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="bestStreak">5</span>
+            <span class="stat-label">Best streak</span>
+          </div>
+        </div>
+
+        <!-- Milestones -->
+        <div class="section-header">
+          <h3>Milestones</h3>
+        </div>
+        <div class="milestones" id="milestones">
+          <div class="milestone achieved">
+            <span class="milestone-icon">⭐</span>
+            <div class="milestone-info">
+              <span class="milestone-title">First Step</span>
+              <span class="milestone-desc secondary-text">Completed your first workout</span>
+            </div>
+            <span class="milestone-check">✓</span>
+          </div>
+          <div class="milestone achieved">
+            <span class="milestone-icon">🔥</span>
+            <div class="milestone-info">
+              <span class="milestone-title">3-Day Streak</span>
+              <span class="milestone-desc secondary-text">Worked out 3 days in a row</span>
+            </div>
+            <span class="milestone-check">✓</span>
+          </div>
+          <div class="milestone">
+            <span class="milestone-icon">💎</span>
+            <div class="milestone-info">
+              <span class="milestone-title">Week Warrior</span>
+              <span class="milestone-desc secondary-text">Complete 7 workouts total</span>
+            </div>
+            <span class="milestone-progress">5/7</span>
+          </div>
+          <div class="milestone">
+            <span class="milestone-icon">👑</span>
+            <div class="milestone-info">
+              <span class="milestone-title">Comeback King</span>
+              <span class="milestone-desc secondary-text">Return after missing a day</span>
+            </div>
+            <span class="milestone-progress">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FRIENDS TAB ── -->
+      <div id="tab-friends" class="tab-content">
+        <div class="main-glow"></div>
+        <header class="app-header">
+          <h2>Friends</h2>
+          <button class="btn-pill" onclick="showInviteModal()">+ Invite</button>
+        </header>
+
+        <!-- Friend Challenge -->
+        <div class="friend-challenge-card">
+          <h3>Start a challenge</h3>
+          <p class="secondary-text">Pick a goal and invite friends to join.</p>
+          <div class="challenge-options">
+            <div class="challenge-opt" onclick="selectChallenge(this)">
+              <span>🏃</span>
+              <span>5-Day Move</span>
+            </div>
+            <div class="challenge-opt" onclick="selectChallenge(this)">
+              <span>💧</span>
+              <span>Hydration Week</span>
+            </div>
+            <div class="challenge-opt" onclick="selectChallenge(this)">
+              <span>🧘</span>
+              <span>Stretch Daily</span>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="createChallenge()">Create challenge</button>
+        </div>
+
+        <!-- Friend List -->
+        <div class="section-header">
+          <h3>Your crew</h3>
+          <span class="friend-count" id="friendCount">3 friends</span>
+        </div>
+        <div class="friend-list" id="friendList">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="section-header">
+          <h3>This week</h3>
+        </div>
+        <div class="leaderboard" id="leaderboard">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- ── SETTINGS TAB ── -->
+      <div id="tab-settings" class="tab-content">
+        <div class="main-glow"></div>
+        <header class="app-header">
+          <h2>Settings</h2>
+        </header>
+
+        <div class="settings-section">
+          <h4 class="settings-heading">Your plan</h4>
+          <div class="setting-row">
+            <span>Workout duration</span>
+            <span class="setting-value" id="settingDuration">20 min</span>
+          </div>
+          <div class="setting-row">
+            <span>Fitness level</span>
+            <span class="setting-value" id="settingLevel">Beginner</span>
+          </div>
+          <div class="setting-row">
+            <span>Primary goal</span>
+            <span class="setting-value" id="settingGoal">Feel better</span>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4 class="settings-heading">Reminders</h4>
+          <div class="setting-row">
+            <span>Daily reminder</span>
+            <label class="toggle">
+              <input type="checkbox" id="toggleReminder" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <span>Reminder time</span>
+            <span class="setting-value">8:00 AM</span>
+          </div>
+          <div class="setting-row">
+            <span>Friend activity alerts</span>
+            <label class="toggle">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4 class="settings-heading">Account</h4>
+          <div class="setting-row">
+            <span>Display name</span>
+            <span class="setting-value" id="settingName">—</span>
+          </div>
+          <div class="setting-row clickable" onclick="resetApp()">
+            <span>Reset app</span>
+            <span class="setting-arrow">→</span>
+          </div>
+        </div>
+
+        <div class="app-info">
+          <p>RepForward v1.0</p>
+          <p class="secondary-text">Every rep moves you forward.</p>
+        </div>
+      </div>
+
+      <!-- ═══════════ BOTTOM NAV ═══════════ -->
+      <nav class="bottom-nav" id="bottomNav">
+        <div class="nav-item active" onclick="switchTab('home')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('progress')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Progress</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('friends')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Friends</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('settings')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ═══════════ WORKOUT MODAL ═══════════ -->
+    <div id="workoutModal" class="modal">
+      <div class="modal-content workout-modal">
+        <div class="workout-header">
+          <button class="back-btn" onclick="closeWorkout()">← Back</button>
+          <span class="workout-timer" id="workoutTimer">00:00</span>
+        </div>
+        <div class="workout-exercise" id="workoutExercise">
+          <div class="exercise-counter">
+            <span id="exerciseNum">1</span> / <span id="exerciseTotal">5</span>
+          </div>
+          <h2 id="currentExerciseName">Bodyweight Squats</h2>
+          <div class="exercise-visual" id="exerciseVisual">
+            <!-- Animated exercise icon -->
+          </div>
+          <p class="exercise-reps" id="currentExerciseReps">12 reps</p>
+          <p class="exercise-tip secondary-text" id="currentExerciseTip">Keep your back straight, knees over toes</p>
+          <button class="btn-primary" id="nextExerciseBtn" onclick="nextExercise()">Done → Next</button>
+          <button class="btn-secondary" onclick="skipExercise()">Skip this one</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ WORKOUT COMPLETE MODAL ═══════════ -->
+    <div id="completeModal" class="modal">
+      <div class="modal-content complete-modal">
+        <div class="complete-celebration">🎉</div>
+        <h2>Awesome work!</h2>
+        <p class="secondary-text" id="completeMessage">You just moved forward.</p>
+        <div class="complete-stats">
+          <div class="complete-stat">
+            <span class="complete-stat-num" id="completeDuration">0</span>
+            <span class="complete-stat-label">minutes</span>
+          </div>
+          <div class="complete-stat">
+            <span class="complete-stat-num" id="completeExercises">0</span>
+            <span class="complete-stat-label">exercises</span>
+          </div>
+          <div class="complete-stat">
+            <span class="complete-stat-num" id="completeStreak">0</span>
+            <span class="complete-stat-label">day streak</span>
+          </div>
+        </div>
+        <div class="complete-share">
+          <p class="secondary-text">Share with your crew?</p>
+          <button class="btn-pill" onclick="shareWorkout()">Share 📤</button>
+        </div>
+        <button class="btn-primary" onclick="closeComplete()">Back to home</button>
+      </div>
+    </div>
+
+    <!-- ═══════════ MEAL LOG MODAL ═══════════ -->
+    <div id="mealModal" class="modal">
+      <div class="modal-content">
+        <button class="back-btn" onclick="closeMealLog()">← Back</button>
+        <h2>Log a meal</h2>
+        <p class="secondary-text">Quick and easy. No calorie counting.</p>
+        <div class="meal-options">
+          <div class="meal-option" onclick="logMeal('balanced')">
+            <span>🥗</span>
+            <span>Balanced meal</span>
+          </div>
+          <div class="meal-option" onclick="logMeal('protein')">
+            <span>🍗</span>
+            <span>Protein-heavy</span>
+          </div>
+          <div class="meal-option" onclick="logMeal('light')">
+            <span>🍎</span>
+            <span>Light snack</span>
+          </div>
+          <div class="meal-option" onclick="logMeal('treat')">
+            <span>🍕</span>
+            <span>Treat meal</span>
+          </div>
+        </div>
+        <p class="secondary-text" style="text-align:center; margin-top:20px; font-size:12px;">
+          No judgment. Every meal is fuel.
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══════════ MOOD CHECK MODAL ═══════════ -->
+    <div id="moodModal" class="modal">
+      <div class="modal-content">
+        <button class="back-btn" onclick="closeMoodCheck()">← Back</button>
+        <h2>How are you feeling?</h2>
+        <p class="secondary-text">This helps us adjust your plan.</p>
+        <div class="mood-options">
+          <div class="mood-option" onclick="logMood('great')">
+            <span class="mood-emoji">😄</span>
+            <span>Great</span>
+          </div>
+          <div class="mood-option" onclick="logMood('good')">
+            <span class="mood-emoji">🙂</span>
+            <span>Good</span>
+          </div>
+          <div class="mood-option" onclick="logMood('okay')">
+            <span class="mood-emoji">😐</span>
+            <span>Okay</span>
+          </div>
+          <div class="mood-option" onclick="logMood('tired')">
+            <span class="mood-emoji">😴</span>
+            <span>Tired</span>
+          </div>
+          <div class="mood-option" onclick="logMood('stressed')">
+            <span class="mood-emoji">😰</span>
+            <span>Stressed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ INVITE MODAL ═══════════ -->
+    <div id="inviteModal" class="modal">
+      <div class="modal-content">
+        <button class="back-btn" onclick="closeInviteModal()">← Back</button>
+        <h2>Invite friends</h2>
+        <p class="secondary-text">Working out is better together.</p>
+        <div class="invite-link-box">
+          <span class="invite-link" id="inviteLink">repforward.app/join/abc123</span>
+          <button class="btn-pill" onclick="copyInviteLink()">Copy</button>
+        </div>
+        <div class="invite-methods">
+          <button class="invite-method" onclick="shareInvite('whatsapp')">
+            <span>💬</span> WhatsApp
+          </button>
+          <button class="invite-method" onclick="shareInvite('message')">
+            <span>✉️</span> Message
+          </button>
+          <button class="invite-method" onclick="shareInvite('more')">
+            <span>📤</span> More
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ TOAST ═══════════ -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
